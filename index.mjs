@@ -66,12 +66,18 @@ app.get("/openapi.json", (c) => {
       "/paid": {
         post: {
           summary: "Process text",
-          "x-payment-info": {
-            scheme: "exact",
-            network: NETWORK,
-            price: "$0.005",
-            payTo: PAY_TO
-          },
+"x-payment-info": {
+  scheme: "exact",
+  network: NETWORK,
+  amount: "5000",
+  asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  payTo: PAY_TO,
+  maxTimeoutSeconds: 120,
+  extra: {
+    name: "USD Coin",
+    version: "2"
+  }
+},
           requestBody: {
             required: true,
             content: {
