@@ -7,7 +7,7 @@ import { serve } from "@hono/node-server";
 import { paymentMiddleware, x402ResourceServer } from "@x402/hono";
 import { HTTPFacilitatorClient } from "@x402/core/server";
 import { ExactEvmScheme } from "@x402/evm/exact/server";
-
+import { bazaarResourceServerExtension, declareDiscoveryExtension } from "@x402/extensions/bazaar";
 const app = new Hono();
 
 const PORT = Number(process.env.PORT || 4242);
@@ -23,8 +23,8 @@ const facilitator = new HTTPFacilitatorClient({
 });
 
 const resourceServer = new x402ResourceServer(facilitator)
-  .register(NETWORK, new ExactEvmScheme());
-
+  .register(NETWORK, new ExactEvmScheme())
+  .registerExtension(bazaarResourceServerExtension);
 app.use(
   "*",
   cors({
@@ -144,9 +144,37 @@ resource: `${PUBLIC_URL}/paid`,
             maxTimeoutSeconds: 120
           }
         ],
-        description: "Fritz Text Utility API - Paid text processing service",
-        mimeType: "application/json"
+description: "Fritz Text Utility API - Paid text processing service",
+mimeType: "application/json",
+extensions: declareDiscoveryExtension({
+  method: "POST",
+  bodyType: "json",
+  input: {
+    text: "hello world",
+    operation: "uppercase"
+  },
+  inputSchema: {
+    properties: {
+      text: { type: "string" },
+      operation: {
+        type: "string",
+        enum: ["uppercase", "lowercase", "reverse", "word_count"]
       }
+    },
+    required: ["text"]
+  },
+  output: {
+    example: {
+      success: true,
+      api: "Fritz Text Utility API",
+      operation: "uppercase",
+      result: "HELLO WORLD",
+      network: "Base mainnet",
+      paymentProtocol: "x402 v2"
+    }
+  }
+})
+    },
     },
     resourceServer
   )
