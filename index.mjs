@@ -127,7 +127,9 @@ app.use(
   paymentMiddleware(
     {
       "POST /paid": {
-        accepts: [
+      
+resource: `${PUBLIC_URL}/paid`, 
+ accepts: [
           {
             scheme: "exact",
             price: "$0.005",
@@ -190,4 +192,5 @@ serve({
 });
 
 console.log(`Fritz Text Utility API running at ${PUBLIC_URL}`);
+
 
