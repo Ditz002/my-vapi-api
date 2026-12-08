@@ -15,11 +15,11 @@ const PUBLIC_URL = (
   process.env.PUBLIC_URL || `http://localhost:${PORT}`
 ).replace(/\/$/, "");
 
-const NETWORK = "eip155:84532";
+const NETWORK = "eip155:8453";
 const PAY_TO = "0xde15aB939841d0a52cb0747d8058129193541E2c";
 
 const facilitator = new HTTPFacilitatorClient({
-  url: "https://x402.org/facilitator"
+  url: "https://facilitator.payai.network"
 });
 
 const resourceServer = new x402ResourceServer(facilitator)
@@ -44,7 +44,7 @@ app.get("/", (c) => {
   return c.json({
     name: "Fritz Text Utility API",
     status: "online",
-    network: "Base Sepolia",
+    network: "Base mainnet",
     networkId: NETWORK,
     currency: "USDC",
     price: "$0.005 per request",
@@ -59,7 +59,7 @@ app.get("/openapi.json", (c) => {
     info: {
       title: "Fritz Text Utility API",
       version: "1.0.0",
-      description: "Text processing API using x402 payments on Base Sepolia."
+      description: "Text processing API using x402 payments on Base mainnet."
     },
     servers: [{ url: PUBLIC_URL }],
     paths: {
@@ -180,7 +180,7 @@ app.post("/paid", async (c) => {
     api: "Fritz Text Utility API",
     operation,
     result: processText(text, operation),
-    network: "Base Sepolia",
+    network: "Base mainnet",
     paymentProtocol: "x402 v2"
   });
 });
